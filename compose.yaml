@@ -31,7 +31,7 @@ services:
   # on Google Cloud need are not mounted here, so they get fixed stand-ins. GitLab, GitHub and Slack sign-ins
   # need OAuth apps of the company's own, which this release does not configure.
   gateway:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-mcp-gateway:0.1.6@sha256:572d55ee93695067355d03b44bece5123cd7ef5af325c2a9cb327b843a66220a
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-mcp-gateway:0.1.7@sha256:713b64eef2ce62010842e904c68e5bf3f62d7430ab5ba52d3a5960bd8afa8b29
     restart: unless-stopped
     depends_on:
       postgres:
