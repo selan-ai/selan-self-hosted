@@ -4,7 +4,7 @@ name: selan
 
 services:
   proxy:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-proxy:0.1.2@sha256:4a0f3f3dda85260ab87faf2cb0e954d3cc1be0f464f1f06595b327486f9d67a3
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-proxy:0.1.3@sha256:d567872b2777bfdca9abad53fa8f5b18b0d28f73e25345b44bb3baf07aa3b5ac
     restart: unless-stopped
     environment:
       PROXY_MODE: self-hosted
@@ -31,7 +31,7 @@ services:
   # on Google Cloud need are not mounted here, so they get fixed stand-ins. GitLab, GitHub and Slack sign-ins
   # need OAuth apps of the company's own, which this release does not configure.
   gateway:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-mcp-gateway:0.1.12@sha256:c518d3dd89add67a455cd2283a0cade1634d43e4723492efac871dfc5ff307e3
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-mcp-gateway:0.1.13@sha256:29832113a9a8e0b9c4a75ad29c0e44bd51ce3ec3d3ef380d3fa83b6448529e3e
     restart: unless-stopped
     depends_on:
       postgres:
