@@ -4,7 +4,7 @@ name: selan
 
 services:
   proxy:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-proxy:0.1.13@sha256:2afa033f0bd05fe2fef6643cfe3aae1856d4e9147bcd5a9f01ec241f1250ec20
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-proxy:0.1.14@sha256:c943cc1f8821d8dd045a836e2d2172bee8dbb560d9f5474343b0c3692c670998
     restart: unless-stopped
     environment:
       PROXY_MODE: self-hosted
@@ -31,7 +31,7 @@ services:
   # on Google Cloud need are not mounted here, so they get fixed stand-ins. GitLab, GitHub and Slack sign-ins
   # need OAuth apps of the company's own, which this release does not configure.
   gateway:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-mcp-gateway:0.1.35@sha256:0b5bd1f09bfa85dbad69ae0c73c6470343f90c36f3ff5363e97618140535edf2
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-mcp-gateway:0.1.36@sha256:427e0bba92db3cf6ddb9f8d28d503a4a5f4aba907de09207bb5a272bc626bb11
     restart: unless-stopped
     depends_on:
       postgres:
@@ -87,7 +87,7 @@ services:
   # VAULT_PREFIX. The proxy and the gateway ask it with their own token; the admin's browser reaches it at
   # keys.<domain> through Caddy. It registers with control with a registration token of its own.
   keys:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-keys:0.1.8@sha256:73c16685f7778fbf59ba94a31d8aa760ea8b059449e53f3445ba24bad452b5b0
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-keys:0.1.9@sha256:faee4737538a792ac11557936d0ce8a227e727fdd02d6b3487e7c15f42241c18
     restart: unless-stopped
     environment:
       PORT: "8080"
