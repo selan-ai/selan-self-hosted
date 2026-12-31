@@ -4,7 +4,7 @@ name: selan
 
 services:
   proxy:
-    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-proxy:0.1.32@sha256:01912c4eb4e5813b5ee2a83f27b6f818d2c8dadfafa90d064e9254c90122af57
+    image: europe-docker.pkg.dev/selan-prod/selan-public/selan-proxy:0.1.33@sha256:82558fb113ee7fd510099d2df36f1fde0118e758440da87488e568a0da123cad
     restart: unless-stopped
     environment:
       PROXY_MODE: self-hosted
